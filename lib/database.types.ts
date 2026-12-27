@@ -1,0 +1,181 @@
+export type Database = {
+  public: {
+    Tables: {
+      students: {
+        Row: {
+          id: string;
+          email: string;
+          password_hash: string;
+          name: string;
+          phone: string | null;
+          document: string | null;
+          course: string;
+          semester: string;
+          university: string;
+          registration_number: string | null;
+          birth_date: string | null;
+          address: any | null;
+          emergency_contact: any | null;
+          specializations: string[] | null;
+          available_hours: string[] | null;
+          status: 'ATIVO' | 'INATIVO' | 'TREINAMENTO' | 'SUSPENSO';
+          profile_picture_url: string | null;
+          created_at: string;
+          updated_at: string;
+          last_login: string | null;
+        };
+        Insert: Omit<Database['public']['Tables']['students']['Row'], 'id' | 'created_at' | 'updated_at'>;
+        Update: Partial<Database['public']['Tables']['students']['Insert']>;
+      };
+      coordinator_users: {
+        Row: {
+          id: string;
+          email: string;
+          password_hash: string;
+          created_at: string;
+          last_login: string | null;
+          is_active: boolean;
+          updated_at: string;
+        };
+        Insert: Omit<Database['public']['Tables']['coordinator_users']['Row'], 'id' | 'created_at' | 'updated_at'>;
+        Update: Partial<Database['public']['Tables']['coordinator_users']['Insert']>;
+      };
+      fiscal_appointments: {
+        Row: {
+          id: string;
+          service_type: string;
+          service_title: string;
+          service_category: string;
+          client_name: string;
+          client_email: string;
+          client_phone: string;
+          client_cpf: string | null;
+          client_birth_date: string | null;
+          address_street: string | null;
+          address_number: string | null;
+          address_complement: string | null;
+          address_neighborhood: string | null;
+          address_city: string;
+          address_state: string;
+          address_zipcode: string | null;
+          service_details: any | null;
+          urgency_level: 'BAIXA' | 'NORMAL' | 'ALTA' | 'URGENTE';
+          preferred_date: string | null;
+          preferred_time: string | null;
+          preferred_period: 'MANHA' | 'TARDE' | 'NOITE' | null;
+          status: 'PENDENTE' | 'CONFIRMADO' | 'EM_ANDAMENTO' | 'CONCLUIDO' | 'CANCELADO';
+          protocol: string | null;
+          assigned_student_id: string | null;
+          assigned_coordinator_id: string | null;
+          assigned_student_email: string | null;
+          client_notes: string | null;
+          internal_notes: string | null;
+          client_satisfaction_rating: number | null;
+          created_at: string;
+          updated_at: string;
+          confirmed_at: string | null;
+          scheduled_at: string | null;
+          completed_at: string | null;
+        };
+        Insert: Omit<Database['public']['Tables']['fiscal_appointments']['Row'], 'id' | 'created_at' | 'updated_at'>;
+        Update: Partial<Database['public']['Tables']['fiscal_appointments']['Insert']>;
+      };
+      attendances: {
+        Row: {
+          id: string;
+          protocol: string;
+          student_id: string | null;
+          student_name: string;
+          client_name: string;
+          client_email: string | null;
+          client_phone: string | null;
+          client_document: string | null;
+          client_category: string;
+          service_type: string;
+          service_description: string | null;
+          scheduled_date: string;
+          scheduled_time: string;
+          duration_minutes: number;
+          is_online: boolean;
+          meeting_link: string | null;
+          location: string | null;
+          status: 'AGENDADO' | 'EM_ANDAMENTO' | 'CONCLUIDO' | 'CANCELADO' | 'NAO_COMPARECEU';
+          urgency: 'BAIXA' | 'MEDIA' | 'ALTA';
+          client_satisfaction_rating: number | null;
+          client_feedback: string | null;
+          student_notes: string | null;
+          supervisor_validation: boolean;
+          supervisor_id: string | null;
+          validated_at: string | null;
+          documents: any | null;
+          created_at: string;
+          completed_at: string | null;
+          cancelled_at: string | null;
+          cancellation_reason: string | null;
+        };
+        Insert: Omit<Database['public']['Tables']['attendances']['Row'], 'id' | 'created_at'>;
+        Update: Partial<Database['public']['Tables']['attendances']['Insert']>;
+      };
+      trainings: {
+        Row: {
+          id: string;
+          title: string;
+          description: string | null;
+          content: string | null;
+          duration_minutes: number;
+          difficulty: 'BÁSICO' | 'INTERMEDIÁRIO' | 'AVANÇADO';
+          topics: string[];
+          learning_objectives: string[] | null;
+          prerequisites: string[] | null;
+          resources: any | null;
+          instructor_name: string | null;
+          is_mandatory: boolean;
+          is_active: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: Omit<Database['public']['Tables']['trainings']['Row'], 'id' | 'created_at' | 'updated_at'>;
+        Update: Partial<Database['public']['Tables']['trainings']['Insert']>;
+      };
+      student_training_progress: {
+        Row: {
+          id: string;
+          student_id: string | null;
+          training_id: string | null;
+          started_at: string;
+          completed_at: string | null;
+          score: number | null;
+          attempts: number;
+          time_spent_minutes: number;
+          is_completed: boolean;
+          notes: string | null;
+        };
+        Insert: Omit<Database['public']['Tables']['student_training_progress']['Row'], 'id' | 'started_at'>;
+        Update: Partial<Database['public']['Tables']['student_training_progress']['Insert']>;
+      };
+      fiscal_appointment_feedbacks: {
+        Row: {
+          id: string;
+          appointment_id: string;
+          client_name: string;
+          client_email: string;
+          rating: number;
+          feedback_text: string | null;
+          service_quality: number | null;
+          student_attention: number | null;
+          problem_resolution: number | null;
+          would_recommend: boolean;
+          additional_comments: string | null;
+          created_at: string;
+          student_id: string | null;
+          attendance_quality: number | null;
+          punctuality: number | null;
+          professionalism: number | null;
+          updated_at: string;
+        };
+        Insert: Omit<Database['public']['Tables']['fiscal_appointment_feedbacks']['Row'], 'id' | 'created_at' | 'updated_at'>;
+        Update: Partial<Database['public']['Tables']['fiscal_appointment_feedbacks']['Insert']>;
+      };
+    };
+  };
+};
